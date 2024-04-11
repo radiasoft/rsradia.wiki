@@ -18,7 +18,7 @@ The anisotropic contribution to anhysteretic magnetization is given by:
 
 $M_\text{an}^\text{aniso} = M_s \frac{\int_0^\pi e^{0.5\left(E_1+E_2\right)}\text{sin}\left(\theta\right)\text{cos}\left(\theta\right)d\theta}{\int_0^\pi e^{0.5\left(E_1+E_2\right)}\text{sin}\left(\theta\right)d\theta}$
 
-where
+where the $E_1$ and $E_2$ terms are given by:
 
 $E_1=\frac{H_e}{a}\text{cos}\left(\theta\right)-\frac{K_{an}}{\mu_0aM_s}\text{sin}^2\left(\psi-\theta\right) \qquad\text{and}\qquad E_2=\frac{H_e}{a}\text{cos}\left(\theta\right)-\frac{K_{an}}{\mu_0aM_s}\text{sin}^2\left(\psi+\theta\right)$
 
@@ -31,11 +31,19 @@ The integrals in the equation for $M_\text{an}^\text{aniso}$ are computed using 
 # API
 
 ## HysteresisModel
+***Base class for magnetic hysteresis models***
+
+`HysteresisModel(dH, units="SI")`
+
+**Args**:
+
+  * `dH`: Magnetizing field step-size ()
+  * `units`: (default "SI")
 
 ## JilesAtherton
 ***A Jiles-Atherton magnetic hysteresis model***
 
-`JilesAtherton(alpha, a, Ms, k, c, wa=0, Ka=0, theta=0, phi=0, sat_tol=1e-3, integrator="RK4", units="SI")`
+`JilesAtherton(alpha, a, Ms, k, c, dH, wa=0, Ka=0, theta=0, phi=0, sat_tol=1e-3, integrator="RK4", units="SI")`
 
 **Args**:
 
@@ -53,8 +61,8 @@ The integrals in the equation for $M_\text{an}^\text{aniso}$ are computed using 
   * `integrator`: Integrator used for solving differential equation (default 'RK4')
   * `units`: (default "SI")
 
-The ```integrator``` argument must be one of: ```EULER``` (simple Euler); ```RK4``` (4th order Runge-Kutta); or ```RK45``` (4th/5th order Runge-Kutta).
+```integrator``` must be one of: ```EULER```, ```RK4```, or ```RK45```
 
-Parameters can be set to obtain models for both isotropic and anisotropic materials. If the parameters for either the relative anisotropy contribution (```wa```) or the average anisotropy energy density (```Ka```) are not set or are set to 0, an isotropic model will be used.
+**Note**: If ```wa=0``` *or* ```Ka=0```, anisotropic effects will not be computed.
 
 ## 
